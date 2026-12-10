@@ -37,7 +37,7 @@ Static dashboard on Vercel with live data via serverless proxies: Finnhub (`/api
 3. Poll `/api/finnhub?path=quote&symbol=…` for active tickers.
 4. DOM patch `data-nexus-tk`; dashboard sentiment via `/stock/recommendation`.
 
-**Smoke (sectors):** After deploy, open **CYBER** and **PHOTONICS** pills — each pyramid should show full watchlist (21 / 40 names) with live price patches where Finnhub resolves the symbol.
+**Smoke (sectors):** After deploy, open **QUANTUM** (2 layers), **CYBER** (8), **PHOTONICS** (9), **INDIA CYBER**, and the **5Y ROBOT** theme. Live quotes patch US names via Finnhub. India tiles show ₹ from Yahoo; Swedish names still convert SEK→USD. Market cap stays USD. Chart pins: echarts 6.1.0, cytoscape 3.35.1.
 
 ## Fundamentals refresh (Phase 2)
 

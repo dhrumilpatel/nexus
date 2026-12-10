@@ -26,11 +26,24 @@ const THEMES_DATA={
     label_full:'GIRISH',
     color:'#38bdf8',
     layers:[
-      {id:'quantum',name:'Quantum',theme:'QPU hardware + quantum security',stocks:['IONQ','RGTI','QBTS','QUBT','ARQQ']},
+      {id:'quantum',name:'Quantum',theme:'QPU hardware + quantum-safe pure plays',stocks:['IONQ','RGTI','QBTS','LAES','BTQ','ARQQ','QNC']},
       {id:'space',name:'Space & defense',theme:'Launch, satellites, Swedish defense/edge compute',stocks:['RKLB','AAC','SAABB','UNIBAP']},
       {id:'photonic_semi',name:'Photonics & semis',theme:'Optics, equipment, foundry',stocks:['AAOI','AIXA','LRCX','TSM']},
       {id:'robotics',name:'Robotics & autonomy',theme:'Humanoids, surgical robotics, EV autonomy',stocks:['TSLA','RBOT']},
       {id:'ai_other',name:'AI, sensing & bio',theme:'Defense AI, RFID, radar, medtech, comp-chem',stocks:['BBAI','PI','ACCON','RXRX','RAYB','SDGR']},
+    ]
+  },
+  ROBOTICS_5Y:{
+    type:'pyramid',
+    label:'5Y ROBOT',
+    label_full:'5-YEAR ROBOTICS',
+    color:'#a3e635',
+    layers:[
+      {id:'humanoids',name:'Humanoids',theme:'Humanoid robots',stocks:['TSLA']},
+      {id:'perception',name:'Perception',theme:'Lidar and machine perception',stocks:['OUST']},
+      {id:'cobots',name:'Cobots',theme:'Collaborative and industrial robots',stocks:['TER']},
+      {id:'surgery',name:'Robotic surgery',theme:'Surgical robotics',stocks:['ISRG']},
+      {id:'factory',name:'Factory automation',theme:'Factory automation and control',stocks:['ROK']},
     ]
   },
   // Planned Phase 1B additions:

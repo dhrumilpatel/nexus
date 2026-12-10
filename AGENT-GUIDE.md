@@ -41,7 +41,7 @@ CLS: { n:'Celestica Inc', px:'$82.40', ch:1.24, mc:12.4, ms:'$12.4B',
 
 **Sector:** `PYRAMIDS` in `sectors.js` + `SEC_LABELS` / `SEC_COLORS` in `state.js`. **Theme:** `THEMES_DATA` (+ `label`, `color`).
 
-**Pyramids (Jun 2026):** `AI`, `SPACE`, `QUANTUM`, `PHOTONIC`, `CYBER`, `SEMICONDUCTOR`, `NUCLEAR`; flat `COMMODITY`. Infographic seeds: PHOTONIC (40), CYBER (21) — add tickers in `stocks.js`, layers in `sectors.js`, `getTVSym` in `utils.js` for non-US symbols.
+**Pyramids (Dec 2026):** `AI`, `SPACE`, `QUANTUM`, `PHOTONIC`, `CYBER`, `INDIA`, `ROBOTICS`, `SEMICONDUCTOR`, `NUCLEAR`; flat `COMMODITY`. Theme `ROBOTICS_5Y`. Quantum-safe is seven names on both Quantum and Cyber. India quotes use `yahooSym` and stay in ₹; SEK still converts to USD. Chart pins: echarts 6.1.0, cytoscape 3.35.1. Add tickers in `stocks.js`, layers in `sectors.js`, `getTVSym` in `utils.js` for non-US symbols.
 
 **Views:** one `views/view-*.js` only. **CSS:** `nexus.css` (`.band-*`, `.tile-*`, `.wheel-*`, `.dash-*` ~L431+).
 
@@ -170,7 +170,7 @@ Deploy: [`deployment.md`](deployment.md). Repo: [dhrumilpatel/nexus](https://git
 <script src="app/finnhub-api.js"></script>
 <script src="app/finnhub-dashboard.js"></script>
 <script src="app/live-prices.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"></script>
 <!-- Views -->
 <script src="views/view-dashboard.js"></script>
 <script src="views/view-pyramid.js"></script>
