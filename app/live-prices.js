@@ -5,7 +5,7 @@
 
 (function(){
   const REST_GAP_MS=1100;
-  const QUOTE_CACHE_KEY='nexus_quote_cache_v1';
+  const QUOTE_CACHE_KEY='nexus_quote_cache_v2';
 
   function api(){ return window.NexusFinnhubApi; }
   function finnhubActive(){ return api()&&api().active(); }
@@ -31,11 +31,12 @@
     return getFinnhubSymbol(tk);
   }
 
-  function formatPx(n){
-    return '$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  function formatPx(n,ccy){
+    const sym=ccy==='INR'?'₹':'$';
+    return sym+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
   }
 
-  const FX_PAIRS={SEK:'SEKUSD=X',INR:'INRUSD=X'};
+  const FX_PAIRS={SEK:'SEKUSD=X'};
   const FX_CACHE_PREFIX='nexus_fx_usd_v1_';
   const FX_TTL_MS=3600000;
   const fxRates={};
@@ -287,7 +288,7 @@
     const st=S[tk];
     if(!st||!c||c<=0) return false;
     scaleMcapFromPrice(tk,c);
-    st.px=formatPx(c);
+    st.px=formatPx(c,st.ccy);
     if(typeof dp==='number'&&!Number.isNaN(dp)) st.ch=dp;
     else if(pc&&pc>0) st.ch=(c-pc)/pc*100;
     st._quoteSource=source;
@@ -301,7 +302,7 @@
     const st=S[tk];
     if(!st||!pc||pc<=0) return false;
     scaleMcapFromPrice(tk,pc);
-    st.px=formatPx(pc);
+    st.px=formatPx(pc,st.ccy);
     st.ch=0;
     st._quoteSource=source;
     st._livePx=false;
@@ -511,7 +512,7 @@
       if(!tk||!S[tk]) return;
       const p=Number(t.p);
       scaleMcapFromPrice(tk,p);
-      S[tk].px=formatPx(p);
+      S[tk].px=formatPx(p,S[tk].ccy);
       S[tk]._quoteSource='live';
       S[tk]._livePx=true;
       hasEverLive=true;
@@ -537,7 +538,6 @@
 
   loadPersistedQuoteCache();
   loadFxFromCache('SEK');
-  loadFxFromCache('INR');
 
   window.NexusLivePrices={
     start(){

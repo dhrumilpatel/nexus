@@ -148,7 +148,7 @@ function renderGlobalOverlap(el,index){
   }
   const rows=hubs.map(h=>h.tk);
   const grouped=NexusGlobalIndex.groupedUniverses(index);
-  const colUniverses=[...grouped.sectors,{gap:true,key:'__gap__'},...grouped.themes];
+  const colUniverses=[...grouped.sectors,...grouped.themes];
   const memMap=NexusGlobalIndex.membershipMap(index);
   const rowH=32;
   const data=[];
@@ -167,7 +167,6 @@ function renderGlobalOverlap(el,index){
   });
   const xLabels=colUniverses.map(u=>u?.gap?'':u.label);
   const sectorN=grouped.sectors.length;
-  const themeStart=sectorN+1;
   wrap.innerHTML=`${globalToolbarHtml(index)}
     <div class="gl-split gl-matrix-split">
       <div class="gl-row-gutter" id="gl-row-gutter">
@@ -221,13 +220,12 @@ function renderGlobalOverlap(el,index){
       axisLabel:{
         color:(val,idx)=>{
           const u=colUniverses[idx];
-          return u&&!u.gap?u.color:'transparent';
+          return u?u.color:'#eef2ff';
         },
-        fontSize:10,fontWeight:600,rotate:40,interval:0,
+        fontSize:10,fontWeight:600,rotate:40,interval:0,hideOverlap:false,
         formatter:(val,idx)=>{
-          if(!val) return'';
           const u=colUniverses[idx];
-          if(!u||u.gap) return'';
+          if(!u) return val||'';
           return u.type==='theme'?`${val}*`:`${val}`;
         }
       }
@@ -260,12 +258,11 @@ function renderGlobalOverlap(el,index){
     ]
   };
   if(sectorN>0&&grouped.themes.length>0){
-    const gapIdx=sectorN;
     opt.xAxis.splitLine={show:true,lineStyle:{color:'rgba(148,163,184,.2)',width:2,type:'dashed'}};
     opt.series[0].markLine={
       silent:true,symbol:'none',
       lineStyle:{color:'rgba(148,163,184,.18)',width:2,type:'dashed'},
-      data:[{xAxis:gapIdx+0.5}]
+      data:[{xAxis:sectorN-0.5}]
     };
   }
   chart.setOption(opt);
