@@ -35,44 +35,66 @@
     return '$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
   }
 
-  const FX_CACHE_KEY='nexus_sek_usd_v1';
+  const FX_PAIRS={SEK:'SEKUSD=X',INR:'INRUSD=X'};
+  const FX_CACHE_PREFIX='nexus_fx_usd_v1_';
   const FX_TTL_MS=3600000;
-  let sekUsdRate=null;
+  const fxRates={};
 
-  function loadSekUsdFromCache(){
-    try{
-      const raw=sessionStorage.getItem(FX_CACHE_KEY);
-      if(!raw) return;
-      const o=JSON.parse(raw);
-      if(o&&o.rate>0&&Date.now()-o.at<FX_TTL_MS) sekUsdRate=o.rate;
-    }catch(e){}
+  function loadFxFromCache(ccy){
+    const keys=[FX_CACHE_PREFIX+ccy];
+    if(ccy==='SEK') keys.push('nexus_sek_usd_v1');
+    for(const key of keys){
+      try{
+        const raw=sessionStorage.getItem(key);
+        if(!raw) continue;
+        const o=JSON.parse(raw);
+        if(o&&o.rate>0&&Date.now()-o.at<FX_TTL_MS){
+          fxRates[ccy]=o.rate;
+          return;
+        }
+      }catch(e){}
+    }
   }
 
-  function persistSekUsd(rate){
-    sekUsdRate=rate;
-    try{ sessionStorage.setItem(FX_CACHE_KEY,JSON.stringify({rate,at:Date.now()})); }catch(e){}
+  function persistFx(ccy,rate){
+    fxRates[ccy]=rate;
+    try{ sessionStorage.setItem(FX_CACHE_PREFIX+ccy,JSON.stringify({rate,at:Date.now()})); }catch(e){}
   }
 
-  function stockNeedsSekFx(tk){
+  function stockFxCcy(tk){
     const st=typeof S!=='undefined'?S[tk]:null;
-    return !!(st&&(st.ccy==='SEK'||st.yahooSym));
+    if(!st) return null;
+    return FX_PAIRS[st.ccy]?st.ccy:null;
   }
 
-  function ensureSekUsdRate(){
-    if(sekUsdRate>0) return Promise.resolve(sekUsdRate);
-    loadSekUsdFromCache();
-    if(sekUsdRate>0) return Promise.resolve(sekUsdRate);
+  function ensureFxRate(ccy){
+    if(!FX_PAIRS[ccy]) return Promise.resolve(null);
+    if(fxRates[ccy]>0) return Promise.resolve(fxRates[ccy]);
+    loadFxFromCache(ccy);
+    if(fxRates[ccy]>0) return Promise.resolve(fxRates[ccy]);
     if(!window.NexusYahooApi) return Promise.resolve(null);
-    return NexusYahooApi.fetchQuote('SEKUSD=X').then(j=>{
+    return NexusYahooApi.fetchQuote(FX_PAIRS[ccy]).then(j=>{
       const r=j&&j.c>0?Number(j.c):null;
-      if(r) persistSekUsd(r);
-      return sekUsdRate;
+      if(r) persistFx(ccy,r);
+      return fxRates[ccy]||null;
     });
   }
 
+  function ensureActiveFxRates(){
+    if(typeof getActiveStocks!=='function') return Promise.resolve();
+    const ccys=new Set();
+    getActiveStocks().forEach(tk=>{
+      const ccy=stockFxCcy(tk);
+      if(ccy) ccys.add(ccy);
+    });
+    return Promise.all([...ccys].map(ccy=>ensureFxRate(ccy)));
+  }
+
   function toUsdQuote(tk,j){
-    if(!j||!stockNeedsSekFx(tk)||!sekUsdRate) return j;
-    const fx=sekUsdRate;
+    const ccy=stockFxCcy(tk);
+    if(!ccy) return j;
+    const fx=fxRates[ccy];
+    if(!j||!fx) return null;
     const c=j.c!=null?Number(j.c)*fx:null;
     const pc=j.pc!=null?Number(j.pc)*fx:null;
     const dp=j.dp!=null?Number(j.dp):null;
@@ -82,7 +104,7 @@
   function quotePollActive(){
     if(finnhubActive()) return true;
     if(!window.NexusYahooApi||typeof getActiveStocks!=='function') return false;
-    return getActiveStocks().some(tk=>stockNeedsSekFx(tk));
+    return getActiveStocks().some(tk=>stockFxCcy(tk)||(typeof getYahooSymbol==='function'&&getYahooSymbol(tk)));
   }
 
   function loadPersistedQuoteCache(){
@@ -387,10 +409,10 @@
   function fetchQuote(tk){
     if(typeof S==='undefined'||!S[tk]) return Promise.resolve(false);
     const ySym=typeof getYahooSymbol==='function'?getYahooSymbol(tk):null;
-    const needsFx=stockNeedsSekFx(tk);
+    const ccy=stockFxCcy(tk);
     const yahooFetch=()=>{
       if(!ySym||!window.NexusYahooApi) return Promise.resolve(false);
-      const chain=needsFx?ensureSekUsdRate():Promise.resolve(sekUsdRate);
+      const chain=ccy?ensureFxRate(ccy):Promise.resolve(null);
       return chain.then(()=>NexusYahooApi.fetchQuote(ySym).then(j=>applyQuote(tk,toUsdQuote(tk,j))));
     };
     if(ySym) return yahooFetch();
@@ -428,7 +450,7 @@
     const PRIORITY_N=8;
     let updated=0,liveCount=0,closeCount=0;
     try{
-      if(getActiveStocks().some(tk=>stockNeedsSekFx(tk))) await ensureSekUsdRate();
+      await ensureActiveFxRates();
       const list=sortedActiveTickers();
       for(let i=0;i<list.length;i++){
         const result=await fetchQuote(list[i]);
@@ -514,7 +536,8 @@
   }
 
   loadPersistedQuoteCache();
-  loadSekUsdFromCache();
+  loadFxFromCache('SEK');
+  loadFxFromCache('INR');
 
   window.NexusLivePrices={
     start(){

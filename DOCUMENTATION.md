@@ -13,8 +13,8 @@ Markdown for developers/agents. Not required for the UI.
 | **Repo** | [github.com/dhrumilpatel/nexus](https://github.com/dhrumilpatel/nexus) (private) |
 | **Branch** | `main` |
 | **Deploy** | [`deployment.md`](deployment.md) — Vercel, `FINNHUB_API_KEY`, smoke tests |
-| **Sector pyramids** | AI · SPACE · QUANTUM · PHOTONIC · CYBER · SEMICONDUCTOR · NUCLEAR · COMMODITY (flat) — `data/sectors.js` |
-| **Infographic seeds** | PHOTONIC (40) · CYBER (21) — Lin May 2026 · `data/stocks.js` |
+| **Sector pyramids** | AI · SPACE · QUANTUM · PHOTONIC · CYBER · INDIA · ROBOTICS · SEMICONDUCTOR · NUCLEAR · COMMODITY (flat) — `data/sectors.js` |
+| **Universe refresh** | Dec 2026 · QUANTUM (10) · PHOTONIC (11) · CYBER (19 unique) · INDIA CYBER (10 layers) · theme `5Y ROBOT` |
 
 | Secret file | Git |
 |-------------|-----|

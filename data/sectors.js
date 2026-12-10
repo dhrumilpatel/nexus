@@ -23,28 +23,45 @@ const PYRAMIDS={
     {id:'components',name:'Components & Support',theme:'Ground networks · specialty avionics · satellite ground segment',stocks:['GILT','CW'],w:100,up:true},
   ]},
 
-  QUANTUM:{type:'pyramid',label_full:'QUANTUM SUPPLY CHAIN',layers:[
-    {id:'cloud',name:'Cloud Quantum Access',theme:'Commercial readiness gap · Vendor lock-in forming early',stocks:['IBM','MSFT','AMZN'],w:68},
-    {id:'qpu',name:'QPU Hardware',theme:'Qubit fidelity race · Error correction · Fault tolerance',stocks:['IONQ','RGTI','QBTS','QUBT'],w:82},
-    {id:'security',name:'Quantum Security',theme:'Post-quantum cryptography · IP moats · NIST standards',stocks:['ARQQ'],w:91},
-    {id:'instruments',name:'Control & Instrumentation',theme:'Cryogenics monopoly · Ultra-pure materials · Single source',stocks:['OXIG'],w:100,up:true},
+  QUANTUM:{type:'pyramid',label_full:'QUANTUM COMPUTING + QUANTUM-SAFE',layers:[
+    {id:'compute',name:'Quantum computing',theme:'Trapped ion · superconducting · annealing hardware',stocks:['IONQ','RGTI','QBTS'],w:72},
+    {id:'qsafe',name:'Quantum-safe',theme:'IBM post-quantum cryptography · NET quantum-safe networks · NXPI embedded hardware · BTQ quantum-resistant blockchain · LAES post-quantum chips · ARQQ quantum-safe encryption · QNC quantum RNGs',stocks:['IBM','NET','NXPI','BTQ','LAES','ARQQ','QNC'],w:100},
   ]},
 
-  PHOTONIC:{type:'pyramid',label_full:'PHOTONICS · LIN JUN 2026',layers:[
-    {id:'materials',name:'Photonic materials & substrates',theme:'Glass & ceramics · nonlinear optics · compound substrates · high-purity chemistry',stocks:['IQE','SOI','AXTI','LWLG','WOLF','TECK'],w:68},
-    {id:'packaging',name:'Packaging & assembly',theme:'Advanced optical modules · OSAT · foundry for photonic & RF SOI',stocks:['FN','AMKR','GFS','SIVE','TSEM','UMC','ASX','SANM'],w:74},
-    {id:'lasers',name:'Lasers & light sources',theme:'Datacom lasers · industrial & scientific · fiber amplifiers · diode & custom solutions',stocks:['LITE','COHR','LASR','LPTH','AIXA','HIMX'],w:80},
-    {id:'optical',name:'Optical components & transceivers',theme:'Subsystems · fiber connectivity · pluggable optics',stocks:['AAOI','OPTX','VIAV','SMTC','ALRIB','ALMU'],w:86},
-    {id:'pics',name:'Photonic integrated circuits',theme:'Silicon photonics · PIC platforms · optical I/O & custom networking silicon',stocks:['MRVL','CRDO','POET','MTSI','STM','XFAB'],w:92},
-    {id:'test',name:'Test, sensing & broader photonics',theme:'Optical transport · DC switching · instrumentation · wafer-level photonic test',stocks:['CIEN','AEHR','VECO','ONTO','FORM','COHU','TER','LRCX','AMAT'],w:100,up:true},
+  PHOTONIC:{type:'pyramid',label_full:'PHOTONICS ECOSYSTEM',layers:[
+    {id:'lasers',name:'Lasers',theme:'Datacom and industrial lasers',stocks:['LITE','COHR'],w:68},
+    {id:'transceivers',name:'Transceivers',theme:'Pluggable optical modules',stocks:['AAOI'],w:72},
+    {id:'dsps',name:'Optical DSPs',theme:'DSP and networking silicon for optics',stocks:['MRVL','AVGO'],w:76},
+    {id:'sipho',name:'Silicon photonics',theme:'Photonic integrated circuits',stocks:['POET'],w:80},
+    {id:'mfg',name:'Manufacturing',theme:'Optical module assembly',stocks:['FN'],w:84},
+    {id:'fiber',name:'Fiber',theme:'Optical fiber and specialty glass',stocks:['GLW'],w:88},
+    {id:'network',name:'Networking',theme:'Optical transport systems',stocks:['CIEN'],w:92},
+    {id:'substrates',name:'Substrates',theme:'Compound semiconductor substrates',stocks:['AXTI'],w:96},
+    {id:'test',name:'Photonics chip testing',theme:'Wafer-level photonic and burn-in test',stocks:['AEHR'],w:100},
   ]},
 
-  CYBER:{type:'pyramid',label_full:'CYBERSECURITY · LIN MAY 2026',layers:[
-    {id:'platform',name:'Platform & network security',theme:'SIEM/SASE leaders · firewall consolidation · cloud edge',stocks:['PANW','CRWD','FTNT','ZS','NET'],w:68},
-    {id:'endpoint',name:'Endpoint & cloud-native',theme:'EDR/XDR · zero trust · identity-adjacent security',stocks:['S','OKTA','TENB','RBRK','VRNS'],w:74},
-    {id:'vuln_ops',name:'Vulnerability & security ops',theme:'Exposure management · SIEM adjacency · IR tooling',stocks:['RPD','CHKP','FFIV','ATEN','SCWX'],w:80},
-    {id:'infra',name:'Infrastructure & diversified tech',theme:'Network appliances · mega-cap networking · offshore IT',stocks:['CSCO','INFY','YOU'],w:86},
-    {id:'gov',name:'Gov & professional services',theme:'Federal cyber spend · consulting · critical infrastructure',stocks:['BAH','LDOS','PSN'],w:100,up:true},
+  CYBER:{type:'pyramid',label_full:'CYBERSECURITY ECOSYSTEM',layers:[
+    {id:'network',name:'Network',theme:'Firewall and secure access',stocks:['FTNT','CHKP','ZS'],w:68},
+    {id:'endpoint',name:'Endpoint',theme:'EDR and endpoint platforms',stocks:['CRWD','S'],w:72},
+    {id:'identity',name:'Identity',theme:'Workforce and customer identity',stocks:['OKTA','MSFT'],w:76},
+    {id:'cloud',name:'Cloud',theme:'Cloud edge and platform security',stocks:['NET','PANW'],w:80},
+    {id:'vuln',name:'Vulnerability',theme:'Exposure and vulnerability management',stocks:['TENB','QLYS'],w:84},
+    {id:'recovery',name:'Recovery',theme:'Backup and ransomware recovery',stocks:['RBRK','CVLT'],w:88},
+    {id:'agent',name:'AI Agent Security',theme:'Security for AI agents and copilots',stocks:['PANW','MSFT','S'],w:94},
+    {id:'qsafe',name:'Quantum-safe',theme:'IBM post-quantum cryptography · NET quantum-safe networks · NXPI embedded hardware · BTQ quantum-resistant blockchain · LAES post-quantum chips · ARQQ quantum-safe encryption · QNC quantum RNGs',stocks:['IBM','NET','NXPI','BTQ','LAES','ARQQ','QNC'],w:100},
+  ]},
+
+  INDIA:{type:'pyramid',label_full:'INDIA CYBERSECURITY VALUE CHAIN',layers:[
+    {id:'identity',name:'Identity and trust',theme:'PKI · eSign · access',stocks:['EMUDHRA'],w:64},
+    {id:'endpoint',name:'Endpoint and email',theme:'Endpoint protection and security products',stocks:['QUICKHEAL','KRATIKAL'],w:68},
+    {id:'network',name:'Network, OT and telecom',theme:'Telecom equipment · messaging · network software',stocks:['VALIANT','SUBEXLTD','ROUTE'],w:72},
+    {id:'siem',name:'SIEM and threat intel',theme:'Security operations products made in India',stocks:['SATTRIX','TECHD'],w:76},
+    {id:'oems',name:'Global OEMs',theme:'Not listed in India. No listed Indian web-app firewall, cloud-native security platform, or backup name yet',stocks:['PANW','FTNT','CRWD','CHKP'],w:80},
+    {id:'distrib',name:'Distribution',theme:'They import global brands',stocks:['IVALUE','REDINGTON'],w:84},
+    {id:'si',name:'System integration',theme:'Install and integrate at the client site',stocks:['ORIENTTECH','ADSL','DSSL','METAINFO'],w:88},
+    {id:'audit',name:'Audit, VAPT and compliance',theme:'Test and assess security',stocks:['TACI','TECHD','KRATIKAL'],w:92},
+    {id:'soc',name:'SOC and cloud security',theme:'Run security 24x7 as a service',stocks:['TATACOMM','TECHD','SATTRIX','ADSL'],w:96},
+    {id:'it',name:'Large IT services',theme:'Banks · government · telecom · power and OT · enterprises',stocks:['TCS','INFY','HCLTECH','WIPRO'],w:100},
   ]},
 
   ROBOTICS:{type:'pyramid',label_full:'ROBOTICS · LIN JUN 2026',layers:[
